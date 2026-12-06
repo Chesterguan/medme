@@ -20,8 +20,7 @@
 `本地优先` · `原件永存` · `端到端加密分享` · `默认不上传` · `中文优先`
 
 [官网 / Landing](https://medmenow.com/) ·
-[医生视图样例 / Live demo](https://medmenow.com/demo/) ·
-[加密分享查看器 / Share viewer](https://medmenow.com/viewer/) ·
+在线 demo 暂未开放，见下方截图 ·
 [下载 / Releases](https://github.com/Chesterguan/medme/releases)
 
 </div>
@@ -54,10 +53,33 @@
 
 ## 截图 / 演示 · Screenshots & demo
 
-先到 [官网](https://medmenow.com/) 看产品截图与介绍;
-想不安装就体验:打开 [**医生视图样例**](https://medmenow.com/demo/) —— 那是一份
-**真实的加密分享**(与患者发给医生的完全同一条代码路径),数据换成公开演示数据集:疾病泳道
-时间轴、化验趋势、12 层可滚轮翻层的 CT 阅片、PDF 原件核对。
+> 以下均为虚构演示数据，非真实病历；在线 demo 暂未开放。
+
+<!-- 截图占位：将实际图片按同名放入 docs/screenshots/ 即可直接替换 -->
+
+### 患者端（手机 · iOS / Android）
+
+| 病历时间线 | 化验趋势 | 文档详情 | 给医生看 |
+|---|---|---|---|
+| <img src="docs/screenshots/patient-timeline.png" width="220" alt="患者端病历时间线（演示数据）"> | <img src="docs/screenshots/patient-labs.png" width="220" alt="患者端化验趋势（演示数据）"> | <img src="docs/screenshots/patient-document.png" width="220" alt="患者端文档详情（演示数据）"> | <img src="docs/screenshots/patient-share-qr.png" width="220" alt="患者端给医生看出码（演示数据，二维码已脱敏）"> |
+
+### 医生端（B 端 · 医生模式 + 查看器）
+
+| 医生模式 | 代拍流程 | 医生查看器 |
+|---|---|---|
+| <img src="docs/screenshots/doctor-home.png" width="260" alt="医生模式首页（演示数据）"> | <img src="docs/screenshots/doctor-capture.png" width="260" alt="代拍流程（演示数据）"> | <img src="docs/screenshots/doctor-viewer.png" width="420" alt="医生查看器：疾病泳道时间轴（演示数据）"> |
+
+### 桌面端（专业个人端）
+
+| 大屏时间线 | DICOM 阅片 | 导入 / 导出 |
+|---|---|---|
+| <img src="docs/screenshots/desktop-timeline.png" width="320" alt="桌面端大屏时间线（演示数据）"> | <img src="docs/screenshots/desktop-dicom.png" width="320" alt="桌面端 DICOM 阅片（演示数据）"> | <img src="docs/screenshots/desktop-import.png" width="320" alt="桌面端导入导出（演示数据）"> |
+
+### 动图
+
+| 患者端：导入 → OCR → 时间线 | 医生端：出码 → 扫码 → 泳道 → 趋势 / 原件 |
+|---|---|
+| <img src="docs/screenshots/patient-import.gif" width="260" alt="患者端导入与 OCR 演示（演示数据）"> | <img src="docs/screenshots/doctor-handoff.gif" width="420" alt="医生端扫码查看演示（演示数据）"> |
 
 ## 功能 · Features(v1.0)
 
