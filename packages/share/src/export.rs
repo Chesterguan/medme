@@ -240,7 +240,7 @@ pub fn build_timeline_html_ranged(
     }
 
     let patient_line = format_patient_line(&profile);
-    let generated_at = chrono::Utc::now().format("%Y-%m-%d %H:%M");
+    let generated_at = chrono::Local::now().format("%Y-%m-%d %H:%M");
     let html = format!(
         r#"<!doctype html>
 <html lang="zh-CN">
@@ -512,5 +512,22 @@ mod tests {
             build_timeline_html(&vault, &crate::render_dicom_png_in_process).unwrap();
         assert_eq!(count, 0);
         assert!(html.contains("本导出由 MedMe 生成"));
+    }
+
+    #[test]
+    fn generated_at_is_local_wall_clock() {
+        // 「生成时间」是给人看的挂钟时间,按设备本地时区出,不是 UTC 分量
+        // (东八区 10:00 导出不能印成 02:00)。前后各取一次,跨分钟也不误报。
+        let fmt =
+            |t: chrono::DateTime<chrono::Local>| format!("生成时间:{}", t.format("%Y-%m-%d %H:%M"));
+        let dir = tempfile::tempdir().unwrap();
+        let vault = Vault::open(dir.path()).unwrap();
+        let before = fmt(chrono::Local::now());
+        let (html, _) = build_timeline_html(&vault, &crate::render_dicom_png_in_process).unwrap();
+        let after = fmt(chrono::Local::now());
+        assert!(
+            html.contains(&before) || html.contains(&after),
+            "expected {before} or {after} in the header"
+        );
     }
 }
